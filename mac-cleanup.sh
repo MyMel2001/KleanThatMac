@@ -120,6 +120,13 @@ run_category "Old log files (older than 30 days, excluding crash reports)" \
 run_category ".DS_Store files in home folder (outside ~/Library)" \
     find "$HOME" -name .DS_Store -not -path "$HOME/Library/*" -type f -print0 2>/dev/null
 
+run_category "npm cache (rebuilt automatically)" \
+    find "$HOME/.npm/_cacache" -type f -print0 2>/dev/null
+run_category "Xcode iOS DeviceSupport (recreated when a device is connected)" \
+    find "$HOME/Library/Developer/Xcode/iOS DeviceSupport" -mindepth 1 -maxdepth 1 -print0 2>/dev/null
+run_category "Simulator caches (rebuilt automatically)" \
+    find "$HOME/Library/Developer/CoreSimulator/Caches" -mindepth 1 -maxdepth 1 -print0 2>/dev/null
+
 if [ $EMPTY_TRASH -eq 1 ]; then
     run_category "Trash" \
         find "$HOME/.Trash" -mindepth 1 -maxdepth 1 -print0 2>/dev/null
